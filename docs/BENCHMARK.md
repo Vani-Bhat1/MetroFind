@@ -24,3 +24,14 @@ Index payload: 98,304 bytes of float32 embeddings, excluding library overhead.
 These results describe the selected object-photo proxy and this CPU. Hit@5 is success in finding at least one relevant gallery entry. Category relevance is not ownership identification. The instance proxy changes brightness and horizontally mirrors a single crop; independent views of the same object are still needed. No claim about real-world metro accuracy, deployment latency or recovery rate is made.
 
 Reproduction: python scripts/fetch_dataset.py, then python scripts/benchmark.py using the ML environment. See data/openimages-manifest.json for image IDs, source URLs, authors and license URLs.
+
+## End-to-end local API timing
+
+Warm local HTTP API; 12 seeded records, six licensed photo fixtures, result limit 5. Includes JSON encoding/decoding, SQLite reads, CLIP inference, filtered FAISS ranking and result serialization; excludes startup/model download. Sequential loopback requests.
+
+| Operation | Requests | Median (ms) | P95 (ms) |
+|---|---:|---:|---:|
+| Text search | 30 | 75.68 | 96.29 |
+| Photo search | 18 | 115.83 | 141.28 |
+
+Reproduce with python scripts/benchmark_api.py after downloading the model. These are local measurements, separate from hosted browser inference.

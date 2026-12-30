@@ -54,10 +54,15 @@ The benchmark uses **72 real Open Images validation photographs**, cropped using
 
 On the tested CPU, FAISS exact top-5 search over the 48-vector gallery had p95 **0.0051 ms** (200 warm queries; excludes encoder and API time). CLIP text encoding p95 was **50.30 ms**, and image encoding p95 was **92.22 ms** (six single-item queries each).
 
+An additional warm **end-to-end HTTP benchmark** measured p95 **96.29 ms** for text search (30 requests) and **141.28 ms** for photo search (18 requests) over 12 demo records. See [API timing protocol](docs/api-benchmark.json).
+
 Run:
 
     .\.venv\Scripts\python.exe scripts/fetch_dataset.py
     .\.venv\Scripts\python.exe scripts/benchmark.py
+    .\.venv\Scripts\python.exe scripts/benchmark_api.py
+
+The live site was verified with browser CLIP: a touchscreen smartphone query ranked the phone first, and uploading the licensed backpack fixture ranked the matching backpack first. The browser model loads on demand.
 
 See [protocol, results and limitations](docs/BENCHMARK.md), [machine-readable metrics](docs/benchmark-results.json), and [the frozen image manifest with individual licenses and attribution](data/openimages-manifest.json).
 

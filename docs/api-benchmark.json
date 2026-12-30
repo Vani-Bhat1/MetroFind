@@ -1,0 +1,13 @@
+{
+  "protocol": "Warm local HTTP API; 12 seeded records, six licensed photo fixtures, result limit 5. Includes JSON encoding/decoding, SQLite reads, CLIP inference, filtered FAISS ranking and result serialization; excludes startup/model download. Sequential loopback requests.",
+  "text_search": {
+    "requests": 30,
+    "median_ms": 75.68,
+    "p95_ms": 96.29
+  },
+  "photo_search": {
+    "requests": 18,
+    "median_ms": 115.83,
+    "p95_ms": 141.28
+  }
+}
