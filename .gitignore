@@ -1,0 +1,11 @@
+metro.db*
+__pycache__/
+.venv/
+.cache/
+data/openimages-cache/
+data/models/
+*.zip
+*.tar.gz
+MetroFind/
+hosted/
+.env

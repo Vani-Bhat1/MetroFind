@@ -1,0 +1,84 @@
+{
+  "protocol": "Open Images V7 validation, deterministic seed 2026; bounding-box crops; independent image ids for category retrieval; mirrored/darkened same-crop instance proxy; no fine-tuning or metro incident records.",
+  "model": "ViT-B-32-quickgelu:openai",
+  "dimension": 512,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "python": "3.14.5",
+    "torch": "2.16.0+cpu",
+    "faiss": "1.16.1",
+    "open_clip": "4.3.0",
+    "pillow": "13.0.0",
+    "threads": 4
+  },
+  "dataset": {
+    "total": 72,
+    "gallery": 48,
+    "held_out_images": 24,
+    "labels": [
+      "Backpack",
+      "Handbag",
+      "Umbrella",
+      "Bottle",
+      "Mobile phone",
+      "Laptop"
+    ],
+    "text_queries": 18,
+    "instance_proxy_queries": 24
+  },
+  "metrics": {
+    "category_photo_clip": {
+      "queries": 24,
+      "hit_at_1": 0.9167,
+      "hit_at_5": 0.9583,
+      "mrr_at_5": 0.9375
+    },
+    "category_photo_rgb": {
+      "queries": 24,
+      "hit_at_1": 0.1667,
+      "hit_at_5": 0.5,
+      "mrr_at_5": 0.2917
+    },
+    "category_text_clip": {
+      "queries": 18,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "instance_proxy_clip": {
+      "queries": 24,
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr_at_5": 1.0
+    },
+    "instance_proxy_rgb": {
+      "queries": 24,
+      "hit_at_1": 0.1667,
+      "hit_at_5": 0.4167,
+      "mrr_at_5": 0.2444
+    }
+  },
+  "latency": {
+    "model_startup_ms": 2360.72,
+    "faiss_top5": {
+      "median_ms": 0.0042,
+      "p95_ms": 0.0051
+    },
+    "text_encoding": {
+      "median_ms": 47.0546,
+      "p95_ms": 50.2971
+    },
+    "image_encoding": {
+      "median_ms": 79.854,
+      "p95_ms": 92.2235
+    },
+    "faiss_queries": 200,
+    "encoding_queries_each": 6
+  },
+  "index": {
+    "type": "IndexFlatIP",
+    "vector_bytes": 2048,
+    "gallery_vector_bytes": 98304
+  }
+}
